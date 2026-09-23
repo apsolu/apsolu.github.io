@@ -60,12 +60,12 @@
 
                     <h1 id="prerequis">Prérequis techniques</h1>
                     <ul>
-                        <li><em>Moodle 5.0.x</em></li>
-                        <li><em>PHP 8.2, 8.3 ou 8.4</em></li>
+                        <li><em>Moodle 5.2.x</em></li>
+                        <li><em>PHP 8.3 ou 8.4</em></li>
                         <li><em>MariaDB &ge; 10.11.0</em></li>
                     </ul>
-                    <p>Note: utiliser <em>MySQL &ge; 8.4</em> devrait fonctionner. Les plugins n'ont pas été encore testés avec <em>PostgreSQL &ge; 14</em>.</p>
-                    <p>Les prérequis ci-dessus sont repris du <a href="https://moodledev.io/general/releases/5.0">guide d'installation officiel de Moodle 5.0</a>.</p>
+                    <p>Note: utiliser <em>MySQL &ge; 8.4</em> devrait fonctionner. Les plugins n'ont pas été encore testés avec <em>PostgreSQL &ge; 16</em>.</p>
+                    <p>Les prérequis ci-dessus sont repris du <a href="https://moodledev.io/general/releases/5.2">guide d'installation officiel de Moodle 5.2</a>.</p>
 
                     <h1 id="description-plugins">Description des plugins</h1>
                     <h2 id="block_apsolu_course">Module block_apsolu_course</h2>
@@ -109,24 +109,35 @@
                     <p>Un thème basé sur le thème <em>boost</em> de Moodle. Ce thème ajoute un profil utilisateur amélioré en intégrant des informations spécifiques à APSOLU.</p>
 
                     <h1 id="installation">Installation</h1>
-                    <p>La collection de plugins APSOLU fonctionne et est testée uniquement avec <strong>Moodle 5.0.x</strong>.</p>
+                    <p>La collection de plugins APSOLU fonctionne et est testée uniquement avec <strong>Moodle 5.2.x</strong>.</p>
                     <pre class="highlight">
                         <code>
-<span class="c1"># Télécharge la dernière version stable Moodle de la branche 5.0.x.</span>
-<span class="nf">git clone --branch=MOODLE_500_STABLE</span> <span class="no">git://git.moodle.org/moodle.git</span> <span class="k">./moodle</span>
+<span class="c1"># Télécharge la dernière version stable Moodle de la branche 5.2.x.</span>
+<span class="nf">git clone --branch=MOODLE_502_STABLE</span> <span class="no">git://git.moodle.org/moodle.git</span> <span class="k">./moodle</span>
+
+<span class="c1"># Télécharge les champs personnalisés de cours.</span>
+<span class="nf">git clone --branch=MOODLE_502_STABLE</span> <a class="no" href="https://github.com/apsolu/moodle-customfield_apsolu_category">https://github.com/apsolu/moodle-customfield_apsolu_category.git</a> <span class="k">./moodle/public/customfield/field/apsolu_category</span>
+<span class="nf">git clone --branch=MOODLE_502_STABLE</span> <a class="no" href="https://github.com/apsolu/moodle-customfield_apsolu_course_type">https://github.com/apsolu/moodle-customfield_apsolu_course_type.git</a> <span class="k">./moodle/public/customfield/field/apsolu_course_type</span>
+<span class="nf">git clone --branch=MOODLE_502_STABLE</span> <a class="no" href="https://github.com/apsolu/moodle-customfield_apsolu_location">https://github.com/apsolu/moodle-customfield_apsolu_location.git</a> <span class="k">./moodle/public/customfield/field/apsolu_location</span>
+<span class="nf">git clone --branch=MOODLE_502_STABLE</span> <a class="no" href="https://github.com/apsolu/moodle-customfield_apsolu_period">https://github.com/apsolu/moodle-customfield_apsolu_period.git</a> <span class="k">./moodle/public/customfield/field/apsolu_period</span>
+<span class="nf">git clone --branch=MOODLE_502_STABLE</span> <a class="no" href="https://github.com/apsolu/moodle-customfield_apsolu_skill">https://github.com/apsolu/moodle-customfield_apsolu_skill.git</a> <span class="k">./moodle/public/customfield/field/apsolu_skill</span>
+<span class="nf">git clone --branch=MOODLE_502_STABLE</span> <a class="no" href="https://github.com/apsolu/moodle-customfield_daterange">https://github.com/apsolu/moodle-customfield_daterange.git</a> <span class="k">./moodle/public/customfield/field/daterange</span>
+<span class="nf">git clone --branch=MOODLE_502_STABLE</span> <a class="no" href="https://github.com/apsolu/moodle-customfield_timerange">https://github.com/apsolu/moodle-customfield_timerange.git</a> <span class="k">./moodle/public/customfield/field/timerange</span>
+<span class="nf">git clone --branch=MOODLE_502_STABLE</span> <a class="no" href="https://github.com/apsolu/moodle-customfield_weekday">https://github.com/apsolu/moodle-customfield_weekday.git</a> <span class="k">./moodle/public/customfield/field/weekday</span>
 
 <span class="c1"># Télécharge les blocs d'affichage.</span>
-<span class="nf">git clone --branch=MOODLE_500_STABLE</span> <a class="no" href="https://github.com/apsolu/block_apsolu_course">https://github.com/apsolu/block_apsolu_course.git</a> <span class="k">./moodle/blocks/apsolu_course</span>
-<span class="nf">git clone --branch=MOODLE_500_STABLE</span> <a class="no" href="https://github.com/apsolu/block_apsolu_dashboard">https://github.com/apsolu/block_apsolu_dashboard.git</a> <span class="k">./moodle/blocks/apsolu_dashboard</span>
+<span class="nf">git clone --branch=MOODLE_502_STABLE</span> <a class="no" href="https://github.com/apsolu/moodle-block_apsolu_course">https://github.com/apsolu/moodle-block_apsolu_course.git</a> <span class="k">./moodle/public/blocks/apsolu_course</span>
+
+<span class="nf">git clone --branch=MOODLE_502_STABLE</span> <a class="no" href="https://github.com/apsolu/moodle-block_apsolu_dashboard">https://github.com/apsolu/moodle-block_apsolu_dashboard.git</a> <span class="k">./moodle/public/blocks/apsolu_dashboard</span>
 
 <span class="c1"># Télécharge le module de gestion des inscriptions.</span>
-<span class="nf">git clone --branch=MOODLE_500_STABLE</span> <a class="no" href="https://github.com/apsolu/enrol_select">https://github.com/apsolu/enrol_select.git</a> <span class="k">./moodle/enrol/select</span>
+<span class="nf">git clone --branch=MOODLE_502_STABLE</span> <a class="no" href="https://github.com/apsolu/moodle-enrol_select">https://github.com/apsolu/moodle-enrol_select.git</a> <span class="k">./moodle/public/enrol/select</span>
 
 <span class="c1"># Télécharge le plugin principal.</span>
-<span class="nf">git clone --branch=MOODLE_500_STABLE</span> <a class="no" href="https://github.com/apsolu/local_apsolu">https://github.com/apsolu/local_apsolu.git</a> <span class="k">./moodle/local/apsolu</span>
+<span class="nf">git clone --branch=MOODLE_502_STABLE</span> <a class="no" href="https://github.com/apsolu/moodle-local_apsolu">https://github.com/apsolu/moodle-local_apsolu.git</a> <span class="k">./moodle/public/local/apsolu</span>
 
 <span class="c1"># Télécharge le thème APSOLU (facultatif ; devrait pouvoir fonctionner sans).</span>
-<span class="nf">git clone --branch=MOODLE_500_STABLE</span> <a class="no" href="https://github.com/apsolu/theme_apsolu">https://github.com/apsolu/theme_apsolu.git</a> <span class="k">./moodle/theme/apsolu</span>
+<span class="nf">git clone --branch=MOODLE_502_STABLE</span> <a class="no" href="https://github.com/apsolu/moodle-theme_apsolu">https://github.com/apsolu/moodle-theme_apsolu.git</a> <span class="k">./moodle/public/theme/apsolu</span>
                         </code>
                     </pre>
 
