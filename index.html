@@ -95,7 +95,7 @@
                     <h2 id="local_apsolu">Module local_apsolu</h2>
                     <p>Le module principal d'APSOLU gérant les principales fonctionnalités.</p>
                     <ul>
-                        <li>permet la gestion de l'offre de formations</li>
+                        <li>permet la gestion de l'offre de formation</li>
                         <li>permet la saisie des lieux de pratique</li>
                         <li>permet la prise de présences</li>
                         <li>permet la gestion des sessions</li>
@@ -158,8 +158,13 @@
 <span class="c1">// Ajouter les valeurs suivantes dans le fichier config.php de Moodle.</span>
 <span class="nf">$CFG-&gt;</span>theme = <span class="no">'apsolu'</span>;
 <span class="nf">$CFG-&gt;</span>customfrontpageinclude = __DIR__.<span class="no">'/public/theme/apsolu/index.php'</span>;
-<span class="nf">$CFG-&gt;</span>frontpage = '';
-<span class="nf">$CFG-&gt;</span>frontpageloggedin = '';
+<span class="nf">$CFG-&gt;</span>enablemyhome = <span class="no">1</span>;
+<span class="nf">$CFG-&gt;</span>enabledashboard = <span class="no">1</span>;
+<span class="nf">$CFG-&gt;</span>enablemycourses = <span class="no">1</span>;
+<span class="nf">$CFG-&gt;</span>defaulthomepage = <span class="no">1</span>;
+<span class="nf">$CFG-&gt;</span>forcelogin = <span class="no">0</span>; <span class="c1">// Facultatif ; permet d'ouvrir un accès public à l'offre de formation.</span>
+<span class="nf">$CFG-&gt;</span>frontpage = <span class="no">''</span>;
+<span class="nf">$CFG-&gt;</span>frontpageloggedin = <span class="no">''</span>;
                         </code>
                     </pre>
 
